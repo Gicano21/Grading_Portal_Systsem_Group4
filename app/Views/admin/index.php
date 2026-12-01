@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/portal') ?>
+<?= $this->extend('layouts/portal') ?>
 <?= $this->section('title') ?>Administrator overview<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <div class="page-heading">

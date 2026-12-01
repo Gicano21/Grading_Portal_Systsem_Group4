@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/portal') ?>
+<?= $this->extend('layouts/portal') ?>
 <?= $this->section('title') ?>My classes<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <div class="page-heading"><div><p class="eyebrow">INSTRUCTOR WORKSPACE</p><h1>My classes</h1><p class="muted">View your assigned rosters and manage student grades.</p></div></div>

@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/portal') ?>
+<?= $this->extend('layouts/portal') ?>
 <?= $this->section('title') ?>Manage <?= esc($config['title']) ?><?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <div class="page-heading">
@@ -10,7 +10,7 @@
     <form method="post" action="<?= site_url('admin/records/' . $entity) ?>" class="form-stack record-form">
         <?= csrf_field() ?>
         <?php $record = []; ?>
-        <?= $this->include('admin/_record_fields') ?>
+        <?= $this->include('partials/admin_record_fields') ?>
         <button class="button button-primary" type="submit">Add record</button>
     </form>
 </section>

@@ -3,18 +3,20 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $this->renderSection('title') ?> | School System</title>
+    <link rel="stylesheet" href="<?= base_url('css/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 </head>
 
 <body>
-    <?= $this->include('Partials/admin_navbar') ?>
+    <?= $this->include('partials/admin_navbar') ?>
 
     <main class="container">
         <?= $this->renderSection('content') ?>
     </main>
 
-    <?= $this->include('Partials/admin_footer') ?>
+    <?= $this->include('partials/admin_footer') ?>
 </body>
 
 </html>

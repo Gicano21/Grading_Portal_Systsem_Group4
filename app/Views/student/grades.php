@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/portal') ?>
+<?= $this->extend('layouts/portal') ?>
 <?= $this->section('title') ?>My grades<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <div class="page-heading"><div><p class="eyebrow">STUDENT PORTAL</p><h1>My grades</h1><p class="muted">Academic results for <?= esc($student['first_name'] . ' ' . $student['last_name']) ?>.</p></div></div>

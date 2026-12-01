@@ -2,7 +2,9 @@
 
 use App\Database\Seeds\InitialData;
 use App\Libraries\GradeService;
+use App\Libraries\LoginAttemptLimiter;
 use App\Libraries\PortalData;
+use CodeIgniter\I18n\Time;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 
@@ -48,6 +50,96 @@ final class PortalWorkflowTest extends CIUnitTestCase
         $this->assertTrue(auth()->user()->inGroup('student'));
 
         auth()->logout();
+    }
+
+    public function testLoginAttemptLimiterAllowsThreeTriesAfterEachThirtySecondLockout(): void
+    {
+        $table = setting('Auth.tables')['logins'];
+        $now = Time::now();
+
+        $this->db->table($table)->insert([
+            'ip_address' => '203.0.113.10',
+            'user_agent' => 'Portal test',
+            'id_type'    => 'username',
+            'identifier' => 'student1',
+            'user_id'    => 1,
+            'date'       => $now->toDateTimeString(),
+            'success'    => 1,
+        ]);
+
+        foreach ([
+            $now->subSeconds(901),
+            $now,
+            $now,
+            $now,
+            $now,
+        ] as $date) {
+            $this->db->table($table)->insert([
+                'ip_address' => '203.0.113.10',
+                'user_agent' => 'Portal test',
+                'id_type'    => 'username',
+                'identifier' => 'student1',
+                'user_id'    => null,
+                'date'       => $date->toDateTimeString(),
+                'success'    => 0,
+            ]);
+        }
+
+        $limiter = new LoginAttemptLimiter();
+
+        $this->assertNull($limiter->lockoutExpiresAt('STUDENT1', '203.0.113.10'));
+        $this->assertNull($limiter->lockoutExpiresAt('student2', '203.0.113.10'));
+
+        $this->db->table($table)->insert([
+            'ip_address' => '203.0.113.10',
+            'user_agent' => 'Portal test',
+            'id_type'    => 'username',
+            'identifier' => 'student1',
+            'user_id'    => null,
+            'date'       => $now->toDateTimeString(),
+            'success'    => 0,
+        ]);
+
+        $lockoutExpiresAt = $limiter->lockoutExpiresAt('Student1', '203.0.113.10');
+        $this->assertNotNull($lockoutExpiresAt);
+        $this->assertNull($limiter->lockoutExpiresAt('student1', '203.0.113.11'));
+        $this->assertSame($lockoutExpiresAt, $limiter->lockoutExpiresAt('student1', '203.0.113.10'));
+
+        $this->db->table($table)
+            ->where('id_type', 'portal_lockout')
+            ->where('ip_address', '203.0.113.10')
+            ->where('identifier', 'student1')
+            ->update(['date' => $now->subSeconds(31)->toDateTimeString()]);
+
+        $this->assertNull($limiter->lockoutExpiresAt('student1', '203.0.113.10'));
+
+        foreach (range(1, 2) as $attempt) {
+            $this->db->table($table)->insert([
+                'ip_address' => '203.0.113.10',
+                'user_agent' => 'Portal test',
+                'id_type'    => 'username',
+                'identifier' => 'student1',
+                'user_id'    => null,
+                'date'       => $now->toDateTimeString(),
+                'success'    => 0,
+            ]);
+        }
+
+        $this->assertNull($limiter->lockoutExpiresAt('student1', '203.0.113.10'));
+
+        $this->db->table($table)->insert([
+            'ip_address' => '203.0.113.10',
+            'user_agent' => 'Portal test',
+            'id_type'    => 'username',
+            'identifier' => 'student1',
+            'user_id'    => null,
+            'date'       => $now->toDateTimeString(),
+            'success'    => 0,
+        ]);
+
+        $nextLockout = $limiter->lockoutExpiresAt('student1', '203.0.113.10');
+        $this->assertNotNull($nextLockout);
+        $this->assertSame($nextLockout, $limiter->lockoutExpiresAt('student1', '203.0.113.10'));
     }
 
     public function testUserCanChangeAndRestoreTheirShieldPassword(): void

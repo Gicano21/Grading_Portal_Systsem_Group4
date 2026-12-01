@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/layout') ?>
+<?= $this->extend('layouts/layout') ?>
 
 <?= $this->section('title') ?>Student List<?= $this->endSection() ?>
 

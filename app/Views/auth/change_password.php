@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/portal') ?>
+<?= $this->extend('layouts/portal') ?>
 <?= $this->section('title') ?>Change password<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <div class="page-heading">

@@ -9,6 +9,6 @@ class Pages extends BaseController
 {
     public function index()
     {
-        return view('/Pages/index');
+        return view('pages/index');
     }
 }

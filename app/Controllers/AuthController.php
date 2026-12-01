@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\LoginAttemptLimiter;
 use App\Models\UserModel;
 
 class AuthController extends BaseController
@@ -29,12 +30,32 @@ class AuthController extends BaseController
             return redirect()->back()->with('validationErrors', $this->validator->getErrors());
         }
 
-        $result = auth()->attempt([
-            'username' => trim((string) $this->request->getPost('username')),
+        $username = trim((string) $this->request->getPost('username'));
+        $limiter = new LoginAttemptLimiter();
+        $ipAddress = $this->request->getIPAddress();
+
+        $lockoutExpiresAt = $limiter->lockoutExpiresAt($username, $ipAddress);
+        if ($lockoutExpiresAt !== null) {
+            return redirect()->back()
+                ->with('error', LoginAttemptLimiter::LOCKOUT_MESSAGE)
+                ->with('lockoutUntil', $lockoutExpiresAt);
+        }
+
+        $remember = $this->request->getPost('remember') === '1';
+        $authenticator = auth('session')->getAuthenticator();
+        $result = $authenticator->remember($remember)->attempt([
+            'username' => $username,
             'password' => (string) $this->request->getPost('password'),
         ]);
 
         if (! $result->isOK()) {
+            $lockoutExpiresAt = $limiter->lockoutExpiresAt($username, $ipAddress);
+            if ($lockoutExpiresAt !== null) {
+                return redirect()->back()
+                    ->with('error', LoginAttemptLimiter::LOCKOUT_MESSAGE)
+                    ->with('lockoutUntil', $lockoutExpiresAt);
+            }
+
             return redirect()->back()->with('error', 'The username or password is incorrect.');
         }
 
@@ -43,28 +64,36 @@ class AuthController extends BaseController
         if ($user->inGroup('admin')) {
             auth()->logout();
 
-            return redirect()->to(site_url('admin'))->with('error', 'Use the administrator sign-in page.');
+            return redirect()->to(site_url('admin'))
+                ->with('error', 'Use the administrator sign-in page.')
+                ->withCookies();
         }
 
         if (! $user->inGroup('registrar', 'instructor', 'student')) {
             auth()->logout();
 
-            return redirect()->back()->with('error', 'This account does not have a supported role.');
+            return redirect()->back()
+                ->with('error', 'This account does not have a supported role.')
+                ->withCookies();
         }
 
         if ($user->inGroup('student') && ! db_connect()->table('students')->where('student_id', $user->role_id)->countAllResults()) {
             auth()->logout();
 
-            return redirect()->back()->with('error', 'This student account is not linked to a student record.');
+            return redirect()->back()
+                ->with('error', 'This student account is not linked to a student record.')
+                ->withCookies();
         }
 
         if ($user->inGroup('instructor') && ! db_connect()->table('instructors')->where('instructor_id', $user->role_id)->countAllResults()) {
             auth()->logout();
 
-            return redirect()->back()->with('error', 'This instructor account is not linked to an instructor record.');
+            return redirect()->back()
+                ->with('error', 'This instructor account is not linked to an instructor record.')
+                ->withCookies();
         }
 
-        return redirect()->to(site_url('dashboard'));
+        return redirect()->to(site_url('dashboard'))->withCookies();
     }
 
     public function logout()

@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/portal') ?>
+<?= $this->extend('layouts/portal') ?>
 <?= $this->section('title') ?>Edit <?= esc(rtrim($config['title'], 's')) ?><?= $this->endSection() ?>
 <?= $this->section('content') ?>
 <div class="page-heading">
@@ -8,7 +8,7 @@
 <section class="panel login-panel">
     <form method="post" action="<?= site_url('admin/records/' . $entity . '/' . $record[$config['primaryKey']]) ?>" class="form-stack record-form">
         <?= csrf_field() ?>
-        <?= $this->include('admin/_record_fields') ?>
+        <?= $this->include('partials/admin_record_fields') ?>
         <button class="button button-primary" type="submit">Save changes</button>
     </form>
 </section>

@@ -1,4 +1,4 @@
-<?= $this->extend('Layout/admin_layout') ?>
+<?= $this->extend('layouts/admin_layout') ?>
 
 <?= $this->section('title') ?>Student List<?= $this->endSection() ?>
 

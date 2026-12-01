@@ -26,7 +26,7 @@ class InstructorController extends BaseController
             throw PageNotFoundException::forPageNotFound();
         }
 
-        return view('shared/gradebook', [
+        return view('components/gradebook', [
             'class'   => $class,
             'roster'  => $portal->classRoster($classOfferingId),
             'postUrl' => site_url('instructor/classes/' . $classOfferingId . '/grades'),
