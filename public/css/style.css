@@ -407,10 +407,37 @@ input:focus, select:focus,
 
 :focus-visible { outline: 3px solid #8b6a19; outline-offset: 3px; }
 @media (max-width: 680px) {
-    .page-heading { align-items: flex-start; }
-    .panel { padding: 20px; }
-    .portal-main { padding-top: 32px; }
+    .portal-header .navbar { min-height: 68px; }
+    .portal-header .navbar-collapse { padding: 14px 0 10px; }
+    .portal-header .user-menu { flex-wrap: wrap; }
+    .portal-header .user-menu .account-action { flex: 1 1 auto; }
+    .portal-header .user-menu form { flex: 0 0 auto; }
+    .portal-main { width: calc(100% - 24px); padding: 32px 0 40px; }
+    .page-heading { align-items: flex-start; gap: 16px; }
+    .page-heading > .button { width: 100%; }
+    .panel { padding: 16px; margin-bottom: 18px; }
     .stat-card { min-height: 120px; padding: 16px; }
+    .record-links > .button { flex: 1 1 100%; }
+    .table-wrap { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    .table-wrap table:not(.grade-table) { min-width: 620px; }
+    .record-actions { flex-wrap: wrap; }
+    .form-actions { gap: 12px; }
+    .form-actions > .button { width: 100%; }
+    .portal-footer { min-height: 58px; }
+}
+@media (max-width: 380px) {
+    .portal-header .container-fluid { padding-right: 12px !important; padding-left: 12px !important; }
+    .portal-brand { gap: 8px; font-size: 16px; }
+    .brand-mark { width: 34px; height: 34px; }
+    .portal-main { width: calc(100% - 20px); }
+    .stats-grid, .stats-grid-three { gap: 10px; }
+    .stat-card { min-height: 108px; padding: 12px; }
+    .stat-card strong { font-size: 30px; }
+    .eyebrow { max-width: 100%; font-size: 9px; letter-spacing: 1px; }
+    .portal-header .user-menu { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; }
+    .portal-header .user-menu .account-action { width: 100%; }
+    .portal-header .user-menu form,
+    .portal-header .user-menu form .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
