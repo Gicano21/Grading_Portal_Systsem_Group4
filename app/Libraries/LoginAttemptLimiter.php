@@ -16,6 +16,23 @@ class LoginAttemptLimiter
     public const LOCKOUT_MESSAGE = 'Too many unsuccessful sign-in attempts.';
     private const LOCKOUT_MARKER_ID_TYPE = 'portal_lockout';
 
+    /**
+     * @return list<array{id: int|string, ip_address: string, user_agent: ?string, id_type: string, identifier: string, date: string, success: int|string}>
+     */
+    public function recentSecurityEvents(int $limit = 200): array
+    {
+        $limit = max(1, min(1000, $limit));
+
+        return model(LoginModel::class)
+            ->builder()
+            ->select('id, ip_address, user_agent, id_type, identifier, date, success')
+            ->where('success', 0)
+            ->orderBy('id', 'DESC')
+            ->limit($limit)
+            ->get()
+            ->getResultArray();
+    }
+
     public function lockoutExpiresAt(string $username, string $ipAddress): ?int
     {
         $username = strtolower($username);

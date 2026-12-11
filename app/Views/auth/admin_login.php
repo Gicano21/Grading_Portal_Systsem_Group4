@@ -4,7 +4,10 @@
 <section class="auth-shell">
     <div class="container">
         <div class="row justify-content-center align-items-center min-vh-100 py-5">
-            <div class="col-md-7 col-lg-5">
+            <div class="col-lg-5 d-none d-lg-flex align-items-center justify-content-center">
+                <img class="auth-school-logo auth-school-logo-admin" src="<?= base_url('images/CleanLsdiLogo.png') ?>" alt="Lyceum of St. Dominic, Inc. logo">
+            </div>
+            <div class="col-md-8 col-lg-5">
                 <div class="card auth-card border-0 shadow-lg">
                     <div class="card-body p-4 p-md-5">
                         <div class="auth-logo mb-4"><span class="brand-mark">GP</span><strong>GradePortal</strong></div>

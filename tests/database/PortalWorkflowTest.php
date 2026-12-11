@@ -142,6 +142,41 @@ final class PortalWorkflowTest extends CIUnitTestCase
         $this->assertSame($nextLockout, $limiter->lockoutExpiresAt('student1', '203.0.113.10'));
     }
 
+    public function testRecentSecurityEventsIncludeFailedAttemptsAndLockouts(): void
+    {
+        $table = setting('Auth.tables')['logins'];
+        $now = Time::now();
+
+        $this->db->table($table)->insert([
+            'ip_address' => '203.0.113.20',
+            'user_agent' => 'Audit test',
+            'id_type'    => 'username',
+            'identifier' => 'audit-user',
+            'user_id'    => null,
+            'date'       => $now->toDateTimeString(),
+            'success'    => 0,
+        ]);
+        $this->db->table($table)->insert([
+            'ip_address' => '203.0.113.20',
+            'user_agent' => 'Audit test',
+            'id_type'    => 'portal_lockout',
+            'identifier' => 'audit-user',
+            'user_id'    => null,
+            'date'       => $now->toDateTimeString(),
+            'success'    => 0,
+        ]);
+
+        $events = (new LoginAttemptLimiter())->recentSecurityEvents();
+        $matchingEvents = array_values(array_filter(
+            $events,
+            static fn(array $event): bool => $event['identifier'] === 'audit-user',
+        ));
+
+        $this->assertCount(2, $matchingEvents);
+        $this->assertSame('portal_lockout', $matchingEvents[0]['id_type']);
+        $this->assertSame('username', $matchingEvents[1]['id_type']);
+    }
+
     public function testUserCanChangeAndRestoreTheirShieldPassword(): void
     {
         $userModel = model(\App\Models\UserModel::class);

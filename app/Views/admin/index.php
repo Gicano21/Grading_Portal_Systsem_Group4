@@ -15,6 +15,7 @@
         <?php foreach (['students' => 'Students', 'instructors' => 'Instructors', 'programs' => 'Programs', 'courses' => 'Courses'] as $entity => $label): ?>
             <a class="button button-secondary" href="<?= site_url('admin/records/' . $entity) ?>">Manage <?= esc($label) ?></a>
         <?php endforeach; ?>
+        <a class="button button-secondary" href="<?= site_url('admin/audit') ?>">Review sign-in audit</a>
     </div>
 </section>
 <?= $this->endSection() ?>

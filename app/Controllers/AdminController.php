@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\PortalData;
+use App\Libraries\LoginAttemptLimiter;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class AdminController extends BaseController
@@ -66,6 +67,34 @@ class AdminController extends BaseController
 
         return view('admin/index', [
             'stats' => $portal->dashboardStats(),
+        ]);
+    }
+
+    public function audit()
+    {
+        $events = (new LoginAttemptLimiter())->recentSecurityEvents();
+        $now = time();
+        $failedAttempts = 0;
+        $lockouts = 0;
+        $activeLockouts = 0;
+
+        foreach ($events as $event) {
+            if ($event['id_type'] === 'portal_lockout') {
+                $lockouts++;
+
+                if (strtotime((string) $event['date']) + LoginAttemptLimiter::LOCKOUT_SECONDS > $now) {
+                    $activeLockouts++;
+                }
+            } else {
+                $failedAttempts++;
+            }
+        }
+
+        return view('admin/audit', [
+            'events' => $events,
+            'failedAttempts' => $failedAttempts,
+            'lockouts' => $lockouts,
+            'activeLockouts' => $activeLockouts,
         ]);
     }
 

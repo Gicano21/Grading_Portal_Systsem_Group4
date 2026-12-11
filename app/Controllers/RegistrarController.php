@@ -12,14 +12,41 @@ class RegistrarController extends BaseController
         $portal = new PortalData();
 
         return view('registrar/index', [
-            'stats'        => $portal->dashboardStats(),
+            'stats'   => $portal->dashboardStats(),
+            'classes' => $portal->classes(),
+        ]);
+    }
+
+    public function sections()
+    {
+        $portal = new PortalData();
+
+        return view('registrar/sections', [
+            'sections' => $portal->sections(),
+        ]);
+    }
+
+    public function classes()
+    {
+        $portal = new PortalData();
+
+        return view('registrar/classes', [
             'classes'      => $portal->classes(),
-            'students'     => $portal->students(),
             'courses'      => $portal->courses(),
             'sections'     => $portal->sections(),
             'academicYears'=> $portal->academicYears(),
             'instructors'  => $portal->instructors(),
-            'programs'     => $portal->programs(),
+        ]);
+    }
+
+    public function enrollments()
+    {
+        $portal = new PortalData();
+
+        return view('registrar/enrollments', [
+            'classes'  => $portal->classes(),
+            'students' => $portal->students(),
+            'programs' => $portal->programs(),
         ]);
     }
 
@@ -27,17 +54,17 @@ class RegistrarController extends BaseController
     {
         $section = trim((string) $this->request->getPost('section'));
         if ($section === '' || mb_strlen($section) > 100) {
-            return redirect()->to(site_url('registrar'))->withInput()->with('error', 'Enter a section name of up to 100 characters.');
+            return redirect()->to(site_url('registrar/sections'))->withInput()->with('error', 'Enter a section name of up to 100 characters.');
         }
 
         $db = db_connect();
         if ($db->table('sections')->where('section', $section)->countAllResults() > 0) {
-            return redirect()->to(site_url('registrar'))->withInput()->with('error', 'That section already exists.');
+            return redirect()->to(site_url('registrar/sections'))->withInput()->with('error', 'That section already exists.');
         }
 
         $db->table('sections')->insert(['section' => $section]);
 
-        return redirect()->to(site_url('registrar'))->with('message', 'Section created.');
+        return redirect()->to(site_url('registrar/sections'))->with('message', 'Section created.');
     }
 
     public function createClass()
@@ -54,7 +81,7 @@ class RegistrarController extends BaseController
             'instructor_id'    => 'required|is_natural_no_zero|is_not_unique[instructors.instructor_id]',
         ]);
         if (! $valid) {
-            return redirect()->to(site_url('registrar'))->withInput()->with('error', 'Choose a valid course, section, academic year, and instructor.');
+            return redirect()->to(site_url('registrar/classes'))->withInput()->with('error', 'Choose a valid course, section, academic year, and instructor.');
         }
 
         $exists = $db->table('class_offerings')
@@ -63,7 +90,7 @@ class RegistrarController extends BaseController
             ->where('academic_year_id', $academicYearId)
             ->countAllResults();
         if ($exists > 0) {
-            return redirect()->to(site_url('registrar'))->with('error', 'That course is already offered for the selected section and academic year.');
+            return redirect()->to(site_url('registrar/classes'))->with('error', 'That course is already offered for the selected section and academic year.');
         }
 
         $db->table('class_offerings')->insert([
@@ -73,7 +100,7 @@ class RegistrarController extends BaseController
             'instructor_id'    => $instructorId,
         ]);
 
-        return redirect()->to(site_url('registrar'))->with('message', 'Class offering created.');
+        return redirect()->to(site_url('registrar/classes'))->with('message', 'Class offering created.');
     }
 
     public function enrollStudent()
@@ -90,12 +117,12 @@ class RegistrarController extends BaseController
             'program_id'        => 'required|is_natural_no_zero|is_not_unique[programs.program_id]',
             'year_level'        => 'required|is_natural_no_zero|less_than_equal_to[10]',
         ])) {
-            return redirect()->to(site_url('registrar'))->withInput()->with('error', 'Select a class, student, program, and valid year level.');
+            return redirect()->to(site_url('registrar/enrollments'))->withInput()->with('error', 'Select a class, student, program, and valid year level.');
         }
 
         $class = (new PortalData())->classOffering($classOfferingId);
         if ($class === null) {
-            return redirect()->to(site_url('registrar'))->with('error', 'The selected student, program, or class was not found.');
+            return redirect()->to(site_url('registrar/enrollments'))->with('error', 'The selected student, program, or class was not found.');
         }
 
         $enrollment = $db->table('enrolments')
@@ -127,7 +154,7 @@ class RegistrarController extends BaseController
         if ($duplicate > 0) {
             $db->transRollback();
 
-            return redirect()->to(site_url('registrar'))->with('error', 'That student is already enrolled in this class.');
+            return redirect()->to(site_url('registrar/enrollments'))->with('error', 'That student is already enrolled in this class.');
         }
 
         $db->table('courses_enrollments')->insert([
@@ -139,10 +166,10 @@ class RegistrarController extends BaseController
         $db->transComplete();
 
         if (! $db->transStatus()) {
-            return redirect()->to(site_url('registrar'))->with('error', 'Enrollment could not be saved.');
+            return redirect()->to(site_url('registrar/enrollments'))->with('error', 'Enrollment could not be saved.');
         }
 
-        return redirect()->to(site_url('registrar'))->with('message', 'Student enrolled in the class.');
+        return redirect()->to(site_url('registrar/enrollments'))->with('message', 'Student enrolled in the class.');
     }
 
     public function assignFaculty(int $classOfferingId)
@@ -157,7 +184,7 @@ class RegistrarController extends BaseController
         if (! $this->validate([
             'instructor_id' => 'required|is_natural_no_zero|is_not_unique[instructors.instructor_id]',
         ])) {
-            return redirect()->to(site_url('registrar'))->with('error', 'Choose a valid instructor.');
+            return redirect()->to(site_url('registrar/classes'))->with('error', 'Choose a valid instructor.');
         }
 
         $db->transStart();
@@ -170,10 +197,10 @@ class RegistrarController extends BaseController
         $db->transComplete();
 
         if (! $db->transStatus()) {
-            return redirect()->to(site_url('registrar'))->with('error', 'Faculty assignment could not be saved.');
+            return redirect()->to(site_url('registrar/classes'))->with('error', 'Faculty assignment could not be saved.');
         }
 
-        return redirect()->to(site_url('registrar'))->with('message', 'Instructor assigned to the class.');
+        return redirect()->to(site_url('registrar/classes'))->with('message', 'Instructor assigned to the class.');
     }
 
     public function report(int $classOfferingId)

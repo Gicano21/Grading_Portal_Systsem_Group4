@@ -26,6 +26,7 @@ $routes->group('instructor', ['filter' => ['session', 'group:instructor']], stat
 
 $routes->group('admin', ['filter' => ['session', 'group:admin']], static function ($routes): void {
     $routes->get('dashboard', 'AdminController::index');
+    $routes->get('audit', 'AdminController::audit');
     $routes->get('records/(:segment)', 'AdminController::records/$1');
     $routes->post('records/(:segment)', 'AdminController::createRecord/$1');
     $routes->get('records/(:segment)/(:num)/edit', 'AdminController::editRecord/$1/$2');
@@ -35,6 +36,9 @@ $routes->group('admin', ['filter' => ['session', 'group:admin']], static functio
 
 $routes->group('registrar', ['filter' => ['session', 'group:registrar']], static function ($routes): void {
     $routes->get('/', 'RegistrarController::index');
+    $routes->get('sections', 'RegistrarController::sections');
+    $routes->get('classes', 'RegistrarController::classes');
+    $routes->get('enrollments', 'RegistrarController::enrollments');
     $routes->post('sections', 'RegistrarController::createSection');
     $routes->post('classes', 'RegistrarController::createClass');
     $routes->post('enrollments', 'RegistrarController::enrollStudent');

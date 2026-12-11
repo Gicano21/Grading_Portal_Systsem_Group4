@@ -6,7 +6,7 @@
         <div class="row align-items-center g-5 min-vh-100 py-5">
             <div class="col-lg-7">
                 <div class="auth-intro">
-                    <div class="auth-logo mb-4"><span class="brand-mark">GP</span><strong>GradePortal</strong></div>
+                    <img class="auth-school-logo" src="<?= base_url('images/CleanLsdiLogo.png') ?>" alt="Lyceum of St. Dominic, Inc. logo">
                     <p class="eyebrow">GRADING PORTAL MANAGEMENT SYSTEM</p>
                     <h1>Academic records,<br><span>within reach.</span></h1>
                     <p class="auth-copy">Sign in to view grades, and manage class lists.</p>

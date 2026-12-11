@@ -33,13 +33,13 @@
                         <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
                             <?php if ($user->inGroup('admin')): ?>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/dashboard') ?>">Overview</a></li>
+                                <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/audit') ?>">Sign-in Audit</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/students') ?>">Students</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/instructors') ?>">Instructors</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/programs') ?>">Programs</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/courses') ?>">Courses</a></li>
                             <?php elseif ($user->inGroup('registrar')): ?>
-                                <li class="nav-item"><a class="nav-link" href="<?= site_url('registrar') ?>">Workspace</a></li>
-                                <li class="nav-item"><a class="nav-link" href="<?= site_url('registrar/grades') ?>">Grade Reports</a></li>
+                                <li class="nav-item"><a class="nav-link" href="<?= site_url('registrar') ?>">Registrar</a></li>
                             <?php elseif ($user->inGroup('instructor')): ?>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('instructor/classes') ?>">My Classes</a></li>
                             <?php else: ?>
@@ -61,6 +61,17 @@
                 </div>
             </nav>
         </header>
+        <?php if ($user->inGroup('registrar')): ?>
+            <nav class="registrar-navbar" aria-label="Registrar workspace">
+                <div class="container-fluid px-3 px-xl-5">
+                    <a href="<?= site_url('registrar') ?>">Overview</a>
+                    <a href="<?= site_url('registrar/sections') ?>">Sections</a>
+                    <a href="<?= site_url('registrar/classes') ?>">Classes</a>
+                    <a href="<?= site_url('registrar/enrollments') ?>">Enrollments</a>
+                    <a href="<?= site_url('registrar/grades') ?>">Grade reports</a>
+                </div>
+            </nav>
+        <?php endif; ?>
     <?php endif; ?>
     <main class="<?= $user ? 'portal-main' : 'portal-auth-main' ?>">
         <?php if ($message = session()->getFlashdata('message')): ?>
