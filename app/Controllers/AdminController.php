@@ -57,6 +57,7 @@ class AdminController extends BaseController
             'fields'     => [
                 'course_code' => ['label' => 'Course code', 'type' => 'text', 'rules' => 'required|max_length[100]'],
                 'course'      => ['label' => 'Course name', 'type' => 'text', 'rules' => 'required|max_length[100]'],
+                'program_id'  => ['label' => 'Program', 'type' => 'select', 'rules' => 'required|is_natural_no_zero|is_not_unique[programs.program_id]', 'options' => []],
             ],
         ],
     ];
@@ -72,7 +73,13 @@ class AdminController extends BaseController
 
     public function audit()
     {
-        $events = (new LoginAttemptLimiter())->recentSecurityEvents();
+        $filters = [
+            'date_from' => trim((string) $this->request->getGet('date_from')),
+            'date_to' => trim((string) $this->request->getGet('date_to')),
+            'username' => trim((string) $this->request->getGet('username')),
+            'ip_address' => trim((string) $this->request->getGet('ip_address')),
+        ];
+        $events = (new LoginAttemptLimiter())->recentSecurityEvents(200, $filters);
         $now = time();
         $failedAttempts = 0;
         $lockouts = 0;
@@ -95,16 +102,23 @@ class AdminController extends BaseController
             'failedAttempts' => $failedAttempts,
             'lockouts' => $lockouts,
             'activeLockouts' => $activeLockouts,
+            'filters' => $filters,
         ]);
     }
 
     public function records(string $entity)
     {
         $config = $this->recordType($entity);
-        $records = db_connect()->table($config['table'])
+        $builder = db_connect()->table($config['table']);
+        if ($entity === 'courses') {
+            $builder->select('courses.*, programs.program_code, programs.program')
+                ->join('programs', 'programs.program_id = courses.program_id', 'left');
+        }
+        $records = $builder
             ->orderBy($config['sort'])
             ->get()
             ->getResultArray();
+        $config = $this->withRecordOptions($entity, $config);
 
         return view('admin/records', [
             'entity'  => $entity,
@@ -121,6 +135,7 @@ class AdminController extends BaseController
     public function editRecord(string $entity, int $id)
     {
         $config = $this->recordType($entity);
+        $config = $this->withRecordOptions($entity, $config);
         $record = db_connect()->table($config['table'])
             ->where($config['primaryKey'], $id)
             ->get()
@@ -282,5 +297,28 @@ class AdminController extends BaseController
         }
 
         return self::RECORD_TYPES[$entity];
+    }
+
+    private function withRecordOptions(string $entity, array $config): array
+    {
+        if ($entity !== 'courses') {
+            return $config;
+        }
+
+        $programs = db_connect()->table('programs')
+            ->select('program_id, program_code, program')
+            ->orderBy('program_code')
+            ->get()
+            ->getResultArray();
+
+        $config['fields']['program_id']['options'] = array_map(
+            static fn (array $program): array => [
+                'value' => (string) $program['program_id'],
+                'label' => $program['program_code'] . ' — ' . $program['program'],
+            ],
+            $programs,
+        );
+
+        return $config;
     }
 }

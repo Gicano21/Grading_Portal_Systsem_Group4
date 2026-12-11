@@ -19,4 +19,16 @@
 [Checked] Add an audit page for administrators to review recent sign-in failures and lockouts.
 [Checked] Change the background with this ![alt text](public/images/grading-background.jpg) image, use this website as reference https://librarylsdi.liveblog365.com/library-ci4/public/index.php/student/login
 [Checked] Add a logo using ![alt text](public/images/CleanLsdiLogo.png) the design is the logo on the left and the login form on the right
-Suggestion: Add date-range and username/IP filters to the audit page to help administrators investigate longer sign-in incident timelines.
+[Checked] Suggestion: Add date-range and username/IP filters to the audit page to help administrators investigate longer sign-in incident timelines.
+[Checked] Like authentication, the admin username can be changed.
+[Checked] The year level is limited to 1 through 4 only.
+[Checked] When changing a password, password fields provide show/hide controls.
+[Checked] Courses can be assigned to a program and course lists show their program assignment.
+[Checked] My Classes opens a program list, then a year level (such as BSCS1–BSCS4), then students, their taken courses assigned to the instructor, and course-specific grade entry.
+[Checked] Password fields use a classic open/closed eye icon to toggle visibility.
+[Checked] When an instructor chooses a program, offer its year levels (for example, BSCS1 through BSCS4) before showing students.
+[Checked] Highlight the student's name and current program, year level, academic year, and semester on the student dashboard.
+[Checked] Limit the Associate in Computer Technology (ACT) program to year levels 1 and 2.
+Suggestion: Add the number of enrolled students beside each year-level choice to help instructors find active cohorts faster.
+[] 
+

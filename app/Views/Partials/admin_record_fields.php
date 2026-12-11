@@ -3,7 +3,11 @@
     <?php if ($field['type'] === 'select'): ?>
         <select id="<?= esc($name) ?>" name="<?= esc($name) ?>" required>
             <?php foreach ($field['options'] as $option): ?>
-                <option value="<?= esc($option) ?>" <?= (string) old($name, $record[$name] ?? '') === $option ? 'selected' : '' ?>><?= esc($option) ?></option>
+                <?php
+                $optionValue = is_array($option) ? (string) $option['value'] : (string) $option;
+                $optionLabel = is_array($option) ? (string) $option['label'] : (string) $option;
+                ?>
+                <option value="<?= esc($optionValue) ?>" <?= (string) old($name, $record[$name] ?? '') === $optionValue ? 'selected' : '' ?>><?= esc($optionLabel) ?></option>
             <?php endforeach; ?>
         </select>
     <?php else: ?>

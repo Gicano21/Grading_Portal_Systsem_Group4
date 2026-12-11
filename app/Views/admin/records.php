@@ -23,7 +23,15 @@
             <thead><tr><?php foreach ($config['fields'] as $field): ?><th><?= esc($field['label']) ?></th><?php endforeach; ?><th>Actions</th></tr></thead>
             <tbody><?php foreach ($records as $record): ?>
                 <tr>
-                    <?php foreach ($config['fields'] as $name => $field): ?><td><?= esc((string) $record[$name]) ?></td><?php endforeach; ?>
+                    <?php foreach ($config['fields'] as $name => $field): ?>
+                        <td>
+                            <?php if ($name === 'program_id'): ?>
+                                <?= esc(($record['program_code'] ?? '') . (isset($record['program']) ? ' — ' . $record['program'] : '')) ?>
+                            <?php else: ?>
+                                <?= esc((string) $record[$name]) ?>
+                            <?php endif; ?>
+                        </td>
+                    <?php endforeach; ?>
                     <td class="record-actions">
                         <a class="button button-small button-secondary" href="<?= site_url('admin/records/' . $entity . '/' . $record[$config['primaryKey']] . '/edit') ?>">Edit</a>
                         <form method="post" action="<?= site_url('admin/records/' . $entity . '/' . $record[$config['primaryKey']] . '/delete') ?>" onsubmit="return confirm('Delete this record? Records in use cannot be deleted.');">

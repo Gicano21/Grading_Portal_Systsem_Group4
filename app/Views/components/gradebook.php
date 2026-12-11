@@ -7,7 +7,7 @@
         <h1><?= esc($title) ?></h1>
         <p class="muted"><?= esc($class['course_code'] . ' · ' . $class['course'] . ' · ' . $class['section'] . ' · ' . $class['academic_year']) ?></p>
     </div>
-    <a class="button button-secondary" href="<?= site_url('instructor/classes') ?>">Back to classes</a>
+    <a class="button button-secondary" href="<?= esc($backUrl ?? site_url('instructor/classes')) ?>">Back</a>
 </div>
 <section class="panel">
     <?php if ($roster === []): ?>

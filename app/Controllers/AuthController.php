@@ -110,12 +110,15 @@ class AuthController extends BaseController
 
     public function updatePassword()
     {
-        if (! $this->validate([
+        $rules = [
             'current_password' => 'required|max_length[255]',
-            'password'         => 'required|min_length[8]|max_length[255]',
-            'password_confirm' => 'required|matches[password]',
-        ])) {
-            return redirect()->back()->with('error', 'Enter your current password and confirm a new password of at least 8 characters.');
+            'password'         => 'permit_empty|min_length[8]|max_length[255]',
+            'password_confirm' => 'permit_empty|matches[password]',
+            'username'         => 'required|max_length[30]',
+        ];
+
+        if (! $this->validate($rules)) {
+            return redirect()->back()->with('error', 'Enter the required account details and use a password of at least 8 characters.');
         }
 
         $user = auth()->user();
@@ -126,15 +129,30 @@ class AuthController extends BaseController
             return redirect()->back()->with('error', 'Your current password is incorrect.');
         }
 
-        $newPassword = (string) $this->request->getPost('password');
-        $passwordCheck = service('passwords')->check($newPassword, $user);
-        if (! $passwordCheck->isOK()) {
-            return redirect()->back()->with('error', $passwordCheck->reason());
+        $newUsername = trim((string) $this->request->getPost('username'));
+        $existing = model(UserModel::class)
+            ->where('username', $newUsername)
+            ->where('id !=', $user->id)
+            ->first();
+
+        if ($existing !== null) {
+            return redirect()->back()->withInput()->with('error', 'That username is already in use.');
         }
 
-        $user->setPassword($newPassword);
-        model(UserModel::class)->save($user);
+        $newPassword = trim((string) $this->request->getPost('password'));
+        if ($newPassword !== '') {
+            $passwordCheck = service('passwords')->check($newPassword, $user);
+            if (! $passwordCheck->isOK()) {
+                return redirect()->back()->with('error', $passwordCheck->reason());
+            }
+            $user->setPassword($newPassword);
+        }
 
-        return redirect()->to(site_url('account/password'))->with('message', 'Your password has been changed.');
+        $user->username = $newUsername;
+        if (! model(UserModel::class)->save($user)) {
+            return redirect()->back()->withInput()->with('error', 'The account details could not be saved.');
+        }
+
+        return redirect()->to(site_url('account/password'))->with('message', 'Your account details have been updated.');
     }
 }

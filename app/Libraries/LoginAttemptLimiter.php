@@ -19,18 +19,38 @@ class LoginAttemptLimiter
     /**
      * @return list<array{id: int|string, ip_address: string, user_agent: ?string, id_type: string, identifier: string, date: string, success: int|string}>
      */
-    public function recentSecurityEvents(int $limit = 200): array
+    public function recentSecurityEvents(int $limit = 200, array $filters = []): array
     {
         $limit = max(1, min(1000, $limit));
-
-        return model(LoginModel::class)
+        $builder = model(LoginModel::class)
             ->builder()
             ->select('id, ip_address, user_agent, id_type, identifier, date, success')
             ->where('success', 0)
             ->orderBy('id', 'DESC')
-            ->limit($limit)
-            ->get()
-            ->getResultArray();
+            ->limit($limit);
+
+        $from = trim((string) ($filters['date_from'] ?? ''));
+        $to = trim((string) ($filters['date_to'] ?? ''));
+        $username = trim((string) ($filters['username'] ?? ''));
+        $ipAddress = trim((string) ($filters['ip_address'] ?? ''));
+
+        if ($from !== '') {
+            $builder->where('date >=', $from . ' 00:00:00');
+        }
+
+        if ($to !== '') {
+            $builder->where('date <=', $to . ' 23:59:59');
+        }
+
+        if ($username !== '') {
+            $builder->like('LOWER(identifier)', strtolower($username));
+        }
+
+        if ($ipAddress !== '') {
+            $builder->like('ip_address', $ipAddress);
+        }
+
+        return $builder->get()->getResultArray();
     }
 
     public function lockoutExpiresAt(string $username, string $ipAddress): ?int

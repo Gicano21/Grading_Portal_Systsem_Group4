@@ -115,9 +115,20 @@ class RegistrarController extends BaseController
             'class_offering_id' => 'required|is_natural_no_zero|is_not_unique[class_offerings.class_offering_id]',
             'student_id'        => 'required|is_natural_no_zero|is_not_unique[students.student_id]',
             'program_id'        => 'required|is_natural_no_zero|is_not_unique[programs.program_id]',
-            'year_level'        => 'required|is_natural_no_zero|less_than_equal_to[10]',
+            'year_level'        => 'required|is_natural_no_zero|greater_than_equal_to[1]|less_than_equal_to[4]',
         ])) {
             return redirect()->to(site_url('registrar/enrollments'))->withInput()->with('error', 'Select a class, student, program, and valid year level.');
+        }
+
+        $program = (new PortalData())->program($programId);
+        if ($program === null) {
+            return redirect()->to(site_url('registrar/enrollments'))->withInput()->with('error', 'Select a valid program.');
+        }
+
+        $maximumYearLevel = strtoupper((string) $program['program_code']) === 'ACT' ? 2 : 4;
+        if ($yearLevel > $maximumYearLevel) {
+            return redirect()->to(site_url('registrar/enrollments'))->withInput()
+                ->with('error', 'The Associate in Computer Technology program is limited to year levels 1 and 2.');
         }
 
         $class = (new PortalData())->classOffering($classOfferingId);

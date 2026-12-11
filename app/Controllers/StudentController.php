@@ -14,9 +14,12 @@ class StudentController extends BaseController
             ->get()
             ->getRowArray();
 
+        $portal = new PortalData();
+
         return view('student/grades', [
             'student' => $student,
-            'grades'  => (new PortalData())->studentGrades((int) $user->role_id),
+            'grades'  => $portal->studentGrades((int) $user->role_id),
+            'enrollment' => $portal->studentCurrentEnrollment((int) $user->role_id),
         ]);
     }
 }

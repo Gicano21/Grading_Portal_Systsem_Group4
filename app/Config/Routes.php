@@ -19,6 +19,11 @@ $routes->group('student', ['filter' => ['session', 'group:student']], static fun
 
 $routes->group('instructor', ['filter' => ['session', 'group:instructor']], static function ($routes): void {
     $routes->get('classes', 'InstructorController::classes');
+    $routes->get('programs/(:num)/levels', 'InstructorController::programLevels/$1');
+    $routes->get('programs/(:num)/levels/(:num)/students', 'InstructorController::programStudents/$1/$2');
+    $routes->get('programs/(:num)/levels/(:num)/students/(:num)/courses', 'InstructorController::studentCourses/$1/$2/$3');
+    $routes->get('courses/(:num)/students/(:num)/grades', 'InstructorController::studentGrades/$1/$2');
+    $routes->post('courses/(:num)/students/(:num)/grades', 'InstructorController::saveStudentGrades/$1/$2');
     $routes->get('classes/(:num)/grades', 'InstructorController::grades/$1');
     $routes->post('classes/(:num)/grades/(:num)/delete', 'InstructorController::deleteGrade/$1/$2');
     $routes->post('classes/(:num)/grades', 'InstructorController::saveGrades/$1');

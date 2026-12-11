@@ -13,6 +13,16 @@
 </section>
 
 <section class="panel">
+    <form method="get" action="<?= site_url('admin/audit') ?>" class="form-grid" style="margin-bottom: 1.25rem;">
+        <div><label for="date_from">From date</label><input id="date_from" name="date_from" type="date" value="<?= esc((string) ($filters['date_from'] ?? '')) ?>"></div>
+        <div><label for="date_to">To date</label><input id="date_to" name="date_to" type="date" value="<?= esc((string) ($filters['date_to'] ?? '')) ?>"></div>
+        <div><label for="username">Username</label><input id="username" name="username" type="text" maxlength="30" value="<?= esc((string) ($filters['username'] ?? '')) ?>" placeholder="Filter username"></div>
+        <div><label for="ip_address">IP address</label><input id="ip_address" name="ip_address" type="text" maxlength="45" value="<?= esc((string) ($filters['ip_address'] ?? '')) ?>" placeholder="Filter IP address"></div>
+        <div class="form-grid-action">
+            <button type="submit" class="button button-primary">Apply filters</button>
+            <a class="button button-secondary" href="<?= site_url('admin/audit') ?>">Clear</a>
+        </div>
+    </form>
     <h2>Recent security events</h2>
     <?php if ($events === []): ?>
         <p class="empty-state">No failed sign-in or lockout events have been recorded.</p>

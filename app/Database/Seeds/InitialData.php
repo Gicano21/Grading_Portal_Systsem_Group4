@@ -80,6 +80,9 @@ class InitialData extends Seeder
                 'program' => 'Bachelor of Science in Information Technology',
             ],
         ]);
+        $db = db_connect();
+        $db->table('courses')->where('course_code', 'CS101')->update(['program_id' => 1]);
+        $db->table('courses')->where('course_code', 'MATH201')->update(['program_id' => 2]);
 
         $this->seedData('sections', [
             [
