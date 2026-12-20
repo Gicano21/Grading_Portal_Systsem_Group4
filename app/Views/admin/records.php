@@ -7,11 +7,42 @@
 </div>
 <section class="panel">
     <h2>Add <?= esc(rtrim($config['title'], 's')) ?></h2>
-    <form method="post" action="<?= site_url('admin/records/' . $entity) ?>" class="form-stack record-form">
+    <form method="post" action="<?= site_url('admin/records/' . $entity) ?>" class="record-create-form">
         <?= csrf_field() ?>
         <?php $record = []; ?>
-        <?= $this->include('partials/admin_record_fields') ?>
-        <button class="button button-primary" type="submit">Add record</button>
+        <div class="record-create-grid">
+            <div class="record-details-grid">
+                <?= $this->include('partials/admin_record_fields') ?>
+            </div>
+            <?php if (in_array($entity, ['students', 'instructors', 'registrars'], true)): ?>
+                <fieldset class="record-account-card">
+                    <legend>Initial account</legend>
+                    <p class="muted">Set the credentials this <?= esc(rtrim(strtolower($config['title']), 's')) ?> will use to sign in.</p>
+                    <div class="account-field">
+                        <label for="account_username">Initial username</label>
+                        <input id="account_username" name="account_username" maxlength="255" value="<?= esc((string) old('account_username')) ?>" required autocomplete="username">
+                    </div>
+                    <div class="account-field">
+                        <label for="account_password">Initial password</label>
+                        <div class="password-input-group">
+                            <input id="account_password" name="account_password" type="password" minlength="8" maxlength="255" required autocomplete="new-password">
+                            <button type="button" class="password-toggle" data-password-toggle aria-controls="account_password" aria-label="Show password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <label class="account-approval">
+                        <input type="checkbox" name="account_approved" value="1" checked>
+                        <span>
+                            <strong>Approve account immediately</strong>
+                            <small>Allow this user to sign in after creation</small>
+                        </span>
+                    </label>
+                </fieldset>
+            <?php endif; ?>
+        </div>
+        <div class="record-form-actions">
+            <a class="button button-secondary" href="<?= site_url('admin/dashboard') ?>">Cancel</a>
+            <button class="button button-primary" type="submit">Add <?= esc(rtrim($config['title'], 's')) ?></button>
+        </div>
     </form>
 </section>
 <section class="panel">

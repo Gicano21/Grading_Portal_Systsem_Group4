@@ -30,5 +30,5 @@
 [Checked] Highlight the student's name and current program, year level, academic year, and semester on the student dashboard.
 [Checked] Limit the Associate in Computer Technology (ACT) program to year levels 1 and 2.
 Suggestion: Add the number of enrolled students beside each year-level choice to help instructors find active cohorts faster.
-[] 
-
+[Checked] In enrollments when the registrar enroll a student if what program the student enroll the student will get all the courses of what program the student enrolled
+[Checked] when the student enrolled the admin must create the account of the student who is already enrolled basically the student can open it account too see it grades, the student can change the passwords of the account, the admin set the username and password initially and the students will be the one to change it after, the same goes for the instructor and registrar.

@@ -14,8 +14,8 @@
         <select id="section_id" name="section_id" required><option value="">Select a section</option><?php foreach ($sections as $section): ?><option value="<?= esc((string) $section['section_id']) ?>"><?= esc($section['section']) ?></option><?php endforeach; ?></select>
         <label for="academic_year_id">Academic year and semester</label>
         <select id="academic_year_id" name="academic_year_id" required><option value="">Select an academic term</option><?php foreach ($academicYears as $year): ?><option value="<?= esc((string) $year['academic_id']) ?>"><?= esc($year['academic_year'] . ' · ' . $year['semester']) ?></option><?php endforeach; ?></select>
-        <label for="instructor_id">Instructor</label>
-        <select id="instructor_id" name="instructor_id" required><option value="">Select an instructor</option><?php foreach ($instructors as $instructor): ?><option value="<?= esc((string) $instructor['instructor_id']) ?>"><?= esc($instructor['first_name'] . ' ' . $instructor['last_name']) ?></option><?php endforeach; ?></select>
+        <label for="instructor_id">Instructor (optional)</label>
+        <select id="instructor_id" name="instructor_id"><option value="">Leave unassigned</option><?php foreach ($instructors as $instructor): ?><option value="<?= esc((string) $instructor['instructor_id']) ?>"><?= esc($instructor['first_name'] . ' ' . $instructor['last_name']) ?></option><?php endforeach; ?></select>
         <button class="button button-primary" type="submit">Create offering</button>
     </form>
 </section>
@@ -31,12 +31,12 @@
                     <td><strong><?= esc($class['course_code']) ?></strong><span class="table-sub"><?= esc($class['course']) ?></span></td>
                     <td><?= esc($class['section']) ?></td>
                     <td><?= esc($class['academic_year']) ?><span class="table-sub"><?= esc($class['semester']) ?></span></td>
-                    <td><?= esc($class['instructor_first_name'] . ' ' . $class['instructor_last_name']) ?></td>
+                    <td><?= $class['instructor_id'] === null ? '<span class="muted">Unassigned</span>' : esc($class['instructor_first_name'] . ' ' . $class['instructor_last_name']) ?></td>
                     <td><?= esc((string) $class['student_count']) ?></td>
                     <td>
                         <form method="post" action="<?= site_url('registrar/classes/' . $class['class_offering_id'] . '/instructor') ?>" class="inline-form">
                             <?= csrf_field() ?>
-                            <select name="instructor_id" aria-label="Instructor for <?= esc($class['course_code'] . ' ' . $class['section']) ?>"><?php foreach ($instructors as $instructor): ?><option value="<?= esc((string) $instructor['instructor_id']) ?>" <?= (int) $class['instructor_id'] === (int) $instructor['instructor_id'] ? 'selected' : '' ?>><?= esc($instructor['first_name'] . ' ' . $instructor['last_name']) ?></option><?php endforeach; ?></select>
+                            <select name="instructor_id" aria-label="Instructor for <?= esc($class['course_code'] . ' ' . $class['section']) ?>" required><option value="">Select an instructor</option><?php foreach ($instructors as $instructor): ?><option value="<?= esc((string) $instructor['instructor_id']) ?>" <?= $class['instructor_id'] !== null && (int) $class['instructor_id'] === (int) $instructor['instructor_id'] ? 'selected' : '' ?>><?= esc($instructor['first_name'] . ' ' . $instructor['last_name']) ?></option><?php endforeach; ?></select>
                             <button class="button button-small button-secondary" type="submit">Save</button>
                         </form>
                     </td>

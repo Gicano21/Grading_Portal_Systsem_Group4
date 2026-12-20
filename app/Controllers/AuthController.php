@@ -22,7 +22,7 @@ class AuthController extends BaseController
     public function authenticate()
     {
         $rules = [
-            'username' => 'required|max_length[30]',
+            'username' => 'required|max_length[255]',
             'password' => 'required|max_length[255]',
         ];
 
@@ -114,7 +114,7 @@ class AuthController extends BaseController
             'current_password' => 'required|max_length[255]',
             'password'         => 'permit_empty|min_length[8]|max_length[255]',
             'password_confirm' => 'permit_empty|matches[password]',
-            'username'         => 'required|max_length[30]',
+            'username'         => 'required|max_length[255]',
         ];
 
         if (! $this->validate($rules)) {

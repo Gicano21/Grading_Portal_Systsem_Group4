@@ -30,7 +30,7 @@ class AdminAuthController extends BaseController
         }
 
         if (! $this->validate([
-            'username' => 'required|max_length[30]',
+            'username' => 'required|max_length[255]',
             'password' => 'required|max_length[255]',
         ])) {
             return redirect()->back()->with('error', 'Enter a valid administrator username and password.');

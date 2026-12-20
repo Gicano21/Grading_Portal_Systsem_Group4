@@ -34,8 +34,10 @@
                             <?php if ($user->inGroup('admin')): ?>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/dashboard') ?>">Overview</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/audit') ?>">Sign-in Audit</a></li>
+                                <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/accounts') ?>">Accounts</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/students') ?>">Students</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/instructors') ?>">Instructors</a></li>
+                                <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/registrars') ?>">Registrars</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/programs') ?>">Programs</a></li>
                                 <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/records/courses') ?>">Courses</a></li>
                             <?php elseif ($user->inGroup('registrar')): ?>
@@ -110,6 +112,9 @@
                 password.type = isVisible ? 'text' : 'password';
                 toggle.setAttribute('aria-pressed', String(isVisible));
                 toggle.setAttribute('aria-label', isVisible ? 'Hide password' : 'Show password');
+                if (toggle.classList.contains('password-toggle')) {
+                    toggle.textContent = isVisible ? 'Hide' : 'Show';
+                }
             });
         });
 

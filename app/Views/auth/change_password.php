@@ -8,7 +8,7 @@
     <form method="post" action="<?= site_url('account/password') ?>" class="form-stack">
         <?= csrf_field() ?>
         <label for="username">Username</label>
-        <input id="username" name="username" type="text" maxlength="30" autocomplete="username" value="<?= esc(old('username', auth()->user()->username ?? '')) ?>" required>
+        <input id="username" name="username" type="text" maxlength="255" autocomplete="username" value="<?= esc(old('username', auth()->user()->username ?? '')) ?>" required>
         <label for="current_password">Current password</label>
         <div class="password-field">
             <input id="current_password" name="current_password" type="password" autocomplete="current-password" required>

@@ -20,7 +20,7 @@
                 <tr>
                     <td><?= esc($grade['last_name'] . ', ' . $grade['first_name']) ?><span class="table-sub">ID <?= esc((string) $grade['student_id']) ?></span></td>
                     <td><?= esc($grade['section'] . ' · ' . $grade['academic_year'] . ' ' . $grade['semester']) ?></td>
-                    <td><?= esc($grade['instructor_first_name'] . ' ' . $grade['instructor_last_name']) ?></td>
+                    <td><?= $grade['instructor_first_name'] === null ? 'Not assigned' : esc($grade['instructor_first_name'] . ' ' . $grade['instructor_last_name']) ?></td>
                     <?php foreach (['prelim', 'midterm', 'pre_final', 'final', 'final_grade'] as $period): ?><td><?= $grade[$period] === null ? '—' : esc(number_format((float) $grade[$period], 2)) ?></td><?php endforeach; ?>
                 </tr>
             <?php endforeach; ?></tbody>

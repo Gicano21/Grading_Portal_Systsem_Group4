@@ -76,7 +76,7 @@
                             <tr>
                                 <td><strong class="student-course-code"><?= esc($grade['course_code']) ?></strong><span class="student-table-sub"><?= esc($grade['course'] . ' · ' . $grade['section']) ?></span></td>
                                 <td><?= esc($grade['academic_year']) ?><span class="student-table-sub"><?= esc($grade['semester']) ?></span></td>
-                                <td><?= esc($grade['instructor_first_name'] . ' ' . $grade['instructor_last_name']) ?></td>
+                                <td><?= $grade['instructor_first_name'] === null ? 'Not assigned' : esc($grade['instructor_first_name'] . ' ' . $grade['instructor_last_name']) ?></td>
                                 <?php foreach (['prelim', 'midterm', 'pre_final', 'final'] as $period): ?>
                                     <td><?= $grade[$period] === null ? '<span class="student-grade-pending">—</span>' : esc(number_format((float) $grade[$period], 2)) ?></td>
                                 <?php endforeach; ?>

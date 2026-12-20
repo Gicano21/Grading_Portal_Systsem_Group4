@@ -250,6 +250,293 @@ h2 {
 .record-form {
   max-width: 600px;
 }
+.record-create-form {
+  margin-top: 18px;
+}
+.record-create-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+  gap: 24px;
+  align-items: start;
+}
+.record-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.record-details-grid > label {
+  margin-bottom: -8px;
+}
+.record-account-card {
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #dbe3f1;
+  border-radius: 10px;
+  background: #f8faff;
+}
+.record-account-card legend {
+  padding: 0 7px;
+  color: #1f344f;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.record-account-card > .muted {
+  margin: 4px 0 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.account-field {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.password-input-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.password-input-group input {
+  min-width: 0;
+}
+.password-toggle {
+  min-width: 58px;
+  min-height: 42px;
+  border: 1px solid #d5dce7;
+  border-radius: 7px;
+  color: #2848a1;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.account-approval {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid #dce4f2;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.account-approval input,
+input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.account-approval span {
+  display: grid;
+  gap: 3px;
+  line-height: 1.35;
+}
+.account-approval strong {
+  color: #24334a;
+  font-size: 12px;
+}
+.account-approval small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.panel-heading h2 {
+  margin: 0;
+}
+.account-create-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(320px, 1.2fr);
+  gap: 22px;
+  align-items: stretch;
+  margin-top: 18px;
+}
+.account-create-details {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.account-field {
+  display: grid;
+  gap: 7px;
+}
+.account-credentials-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #dbe3f1;
+  border-radius: 10px;
+  background: #f8faff;
+}
+.account-credentials-card h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+.password-input-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.password-toggle {
+  min-width: 58px;
+  min-height: 42px;
+  border: 1px solid #d5dce7;
+  border-radius: 7px;
+  color: #2848a1;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.account-approval {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 11px;
+  border: 1px solid #dce4f2;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.account-approval input,
+.course-assignment-card input {
+  width: 18px;
+  min-height: 18px;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.account-approval span {
+  display: grid;
+  gap: 3px;
+}
+.account-approval strong {
+  color: #24334a;
+  font-size: 12px;
+}
+.account-approval small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.role-chip,
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.role-chip {
+  color: #2848a1;
+  background: #edf2ff;
+}
+.status-chip.status-active {
+  color: #146e60;
+  background: #edf9f6;
+}
+.status-chip.status-pending {
+  color: #8a6117;
+  background: #fff7df;
+}
+.assignment-toolbar {
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+.course-assignment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.course-assignment-card {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid #dbe3f1;
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.course-assignment-card[hidden] {
+  display: none;
+}
+.assignment-prompt {
+  padding: 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  color: var(--muted);
+  background: #f8faff;
+  font-size: 13px;
+}
+.assignment-existing {
+  color: #146e60 !important;
+  font-weight: 700;
+}
+.course-assignment-card:hover {
+  border-color: #9fb1df;
+  transform: translateY(-1px);
+}
+.course-assignment-card:has(input:checked) {
+  border-color: var(--blue);
+  background: #f2f5ff;
+}
+.course-assignment-card span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.course-assignment-card strong {
+  color: #24334a;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.course-assignment-card small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.instructor-assignment-card {
+  padding: 16px;
+  border: 1px solid #dbe3f1;
+  border-radius: 10px;
+  background: #fbfcff;
+}
+.instructor-assignment-card + .instructor-assignment-card {
+  margin-top: 12px;
+}
+.assignment-card-heading {
+  margin-bottom: 12px;
+}
+.assignment-card-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.record-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f5;
+}
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -363,6 +650,21 @@ select:focus {
 }
 .form-grid-action {
   align-self: end;
+}
+
+@media (max-width: 1100px) {
+  .record-create-grid {
+    grid-template-columns: 1fr;
+  }
+  .record-account-card {
+    max-width: none;
+  }
+  .account-create-grid {
+    grid-template-columns: 1fr;
+  }
+  .course-assignment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .inline-form {
   display: flex;
@@ -505,6 +807,9 @@ select:focus {
   .form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .enrollment-form-grid {
+    grid-template-columns: 1fr;
+  }
   .form-grid-action {
     align-self: end;
   }
@@ -513,6 +818,25 @@ select:focus {
   }
 }
 @media (max-width: 680px) {
+  .record-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .student-name-grid {
+    grid-template-columns: 1fr;
+  }
+  .account-create-grid,
+  .course-assignment-grid {
+    grid-template-columns: 1fr;
+  }
+  .record-create-grid {
+    gap: 18px;
+  }
+  .record-form-actions {
+    flex-direction: column-reverse;
+  }
+  .record-form-actions .button {
+    width: 100%;
+  }
   .topbar {
     min-height: 66px;
     padding: 12px 18px;
@@ -680,6 +1004,24 @@ select:focus {
 }
 .password-input-group .form-control {
   border-right: 0 !important;
+}
+.auth-card .password-input-group {
+  display: flex;
+  width: 100%;
+}
+.auth-card .password-input-group .form-control {
+  width: 1%;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.auth-card .password-input-group .password-toggle {
+  flex: 0 0 62px;
+  width: 62px;
+  min-height: 52px;
+  border: 2px solid var(--gp-ink);
+  border-left: 0;
+  border-radius: 0;
+  background: #fff;
 }
 .password-field {
   display: flex;
@@ -949,7 +1291,80 @@ a {
   max-width: 620px;
 }
 .registrar-enrollment-form {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  margin-top: 20px;
+}
+.enrollment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.enrollment-step {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #dbe3f1;
+  border-radius: 10px;
+  background: #fbfcff;
+}
+.enrollment-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 2px;
+  font-size: 15px;
+}
+.enrollment-step h3 span {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--gp-ink);
+  border-radius: 50%;
+  background: var(--gp-primary);
+  font-size: 12px;
+}
+.new-student-fields {
+  display: grid;
+  gap: 14px;
+}
+.new-student-fields[hidden] {
+  display: none;
+}
+.student-name-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.student-email-field {
+  grid-column: 1 / -1;
+}
+.student-account-note {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid #e8d89e;
+  border-radius: 8px;
+  color: #4a3b17;
+  background: #fff9e8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.student-account-note strong {
+  font-size: 12px;
+}
+.student-account-note code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #263b67;
+  background: #f0f3fa;
+  font-weight: 700;
+}
+.enrollment-submit {
+  margin-top: 4px;
+}
+.enrollment-submit .button {
+  width: 100%;
 }
 .portal-header .nav-link:hover,
 .portal-header .nav-link.active {

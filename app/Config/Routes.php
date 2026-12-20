@@ -32,6 +32,12 @@ $routes->group('instructor', ['filter' => ['session', 'group:instructor']], stat
 $routes->group('admin', ['filter' => ['session', 'group:admin']], static function ($routes): void {
     $routes->get('dashboard', 'AdminController::index');
     $routes->get('audit', 'AdminController::audit');
+    $routes->get('accounts', 'AdminController::accounts');
+    $routes->post('accounts', 'AdminController::createAccount');
+    $routes->post('accounts/(:num)/approve', 'AdminController::approveAccount/$1');
+    $routes->post('accounts/(:num)/deactivate', 'AdminController::deactivateAccount/$1');
+    $routes->post('accounts/(:num)/assignments', 'AdminController::updateInstructorAssignments/$1');
+    $routes->post('accounts/student-courses', 'AdminController::assignStudentCourses');
     $routes->get('records/(:segment)', 'AdminController::records/$1');
     $routes->post('records/(:segment)', 'AdminController::createRecord/$1');
     $routes->get('records/(:segment)/(:num)/edit', 'AdminController::editRecord/$1/$2');
@@ -47,6 +53,7 @@ $routes->group('registrar', ['filter' => ['session', 'group:registrar']], static
     $routes->post('sections', 'RegistrarController::createSection');
     $routes->post('classes', 'RegistrarController::createClass');
     $routes->post('enrollments', 'RegistrarController::enrollStudent');
+    $routes->post('enrollments/courses', 'RegistrarController::assignCourses');
     $routes->post('classes/(:num)/instructor', 'RegistrarController::assignFaculty/$1');
     $routes->get('classes/(:num)/report', 'RegistrarController::report/$1');
     $routes->get('grades', 'RegistrarController::searchGrades');
